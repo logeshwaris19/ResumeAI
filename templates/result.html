@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result | ResumeAI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+        <div class="logo-icon">
+            AI
+        </div>
+
+        <div>
+            Resume<span class="logo-highlight">AI</span>
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="sidebar-link">
+
+            <span>⌂</span>
+
+            <div>
+                Dashboard
+            </div>
+
+        </a>
+
+
+        <a href="{{ url_for('upload_resume') }}"
+           class="sidebar-link">
+
+            <span>📄</span>
+
+            <div>
+                Analyze Resume
+            </div>
+
+        </a>
+
+
+        <a href="{{ url_for('history') }}"
+           class="sidebar-link">
+
+            <span>🕘</span>
+
+            <div>
+                Analysis History
+            </div>
+
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <a href="{{ url_for('index') }}"
+           class="sidebar-link">
+
+            <span>🌐</span>
+
+            <div>
+                Home
+            </div>
+
+        </a>
+
+
+        <a href="{{ url_for('logout') }}"
+           class="sidebar-link logout-link">
+
+            <span>↪</span>
+
+            <div>
+                Logout
+            </div>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="dashboard-main result-main">
+
+
+    <!-- =================================================
+         FLASH MESSAGES
+    ================================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- =================================================
+         RESULT HEADER
+    ================================================== -->
+
+    <section class="result-header">
+
+        <div>
+
+            <p class="dashboard-label">
+                AI RESUME ANALYSIS
+            </p>
+
+            <h1>
+                Your Resume Results
+            </h1>
+
+            <p>
+                Here's how your resume performs based on
+                our AI-powered analysis.
+            </p>
+
+        </div>
+
+
+        <a href="{{ url_for('upload_resume') }}"
+           class="primary-btn">
+
+            📄 Analyze Another Resume
+
+        </a>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RESULT TOP GRID
+    ================================================== -->
+
+    <section class="result-top-grid">
+
+
+        <!-- =================================================
+             SCORE CARD
+        ================================================== -->
+
+        <div class="score-card">
+
+
+            <div class="score-title">
+
+                <div>
+
+                    <span class="panel-label">
+                        OVERALL SCORE
+                    </span>
+
+                    <h2>
+                        Resume Performance
+                    </h2>
+
+                </div>
+
+
+                <span class="score-badge">
+
+                    AI ANALYZED
+
+                </span>
+
+            </div>
+
+
+
+            <!-- SCORE -->
+
+            <div class="score-content">
+
+
+                <div class="score-circle">
+
+                    <div>
+
+                        <span id="resumeScore">
+
+                            {{ result.score|default(result.overall_score|default(0)) }}
+
+                        </span>
+
+                        <small>
+                            /100
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="score-message">
+
+
+                    {% set score = result.score|default(result.overall_score|default(0))|int %}
+
+
+                    {% if score >= 85 %}
+
+                        <h2>
+                            Excellent Resume! 🎉
+                        </h2>
+
+                        <p>
+                            Your resume is highly competitive.
+                            Only a few improvements may be needed
+                            to make it even stronger.
+                        </p>
+
+
+                    {% elif score >= 70 %}
+
+                        <h2>
+                            Good Resume 👍
+                        </h2>
+
+                        <p>
+                            Your resume has a strong foundation.
+                            A few targeted improvements can make
+                            it more effective.
+                        </p>
+
+
+                    {% elif score >= 50 %}
+
+                        <h2>
+                            Needs Improvement 📈
+                        </h2>
+
+                        <p>
+                            Your resume has potential, but several
+                            areas should be improved to increase
+                            your chances of getting shortlisted.
+                        </p>
+
+
+                    {% else %}
+
+                        <h2>
+                            Let's Improve It 💪
+                        </h2>
+
+                        <p>
+                            Your resume needs some important
+                            improvements. Follow the AI feedback
+                            below to build a stronger profile.
+                        </p>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SCORE BREAKDOWN -->
+
+            <div class="score-breakdown">
+
+
+                <div>
+
+                    <span>
+                        Skills
+                    </span>
+
+                    <strong>
+                        {{ result.skills_score|default(result.skill_score|default(0)) }}%
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Sections
+                    </span>
+
+                    <strong>
+                        {{ result.section_score|default(result.sections_score|default(0)) }}%
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Keywords
+                    </span>
+
+                    <strong>
+                        {{ result.keyword_score|default(result.keywords_score|default(0)) }}%
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CAREER MATCH
+        ================================================== -->
+
+        <div class="career-card">
+
+
+            <h2>
+                Career Match
+            </h2>
+
+
+            <div class="career-role">
+
+
+                <div class="career-icon">
+                    💼
+                </div>
+
+
+                <div>
+
+                    <strong>
+
+                        {{ result.career_role
+                           |default(result.predicted_role
+                           |default(result.job_role
+                           |default("Software Developer"))) }}
+
+                    </strong>
+
+
+                    <span>
+                        Recommended career direction
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- MATCH SCORE -->
+
+            <div class="match-score">
+
+
+                <div class="match-header">
+
+                    <span>
+                        Job Role Match
+                    </span>
+
+
+                    <strong>
+
+                        {{ result.match_score
+                           |default(result.career_match
+                           |default(0)) }}%
+
+                    </strong>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div style="
+                        width: {{ result.match_score
+                                  |default(result.career_match
+                                  |default(0)) }}%;">
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <p class="career-description">
+
+                Based on the skills, keywords and experience
+                detected in your resume, this role appears to
+                be a suitable career direction.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         SKILLS + MISSING SKILLS
+    ================================================== -->
+
+    <section class="result-grid">
+
+
+        <!-- =================================================
+             DETECTED SKILLS
+        ================================================== -->
+
+        <div class="result-panel">
+
+
+            <div class="panel-header">
+
+
+                <div>
+
+                    <span class="panel-label">
+                        YOUR PROFILE
+                    </span>
+
+                    <h2>
+                        Detected Skills
+                    </h2>
+
+                </div>
+
+
+                <div class="panel-icon">
+                    🛠️
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skills-container">
+
+
+                {% set skills =
+                    result.skills
+                    |default(result.detected_skills
+                    |default([]))
+                %}
+
+
+                {% if skills %}
+
+                    {% for skill in skills %}
+
+                        <span class="skill-tag">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-text">
+                        No specific skills were detected.
+                    </p>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             MISSING SKILLS
+        ================================================== -->
+
+        <div class="result-panel">
+
+
+            <div class="panel-header">
+
+
+                <div>
+
+                    <span class="panel-label">
+                        RECOMMENDATIONS
+                    </span>
+
+                    <h2>
+                        Missing Skills
+                    </h2>
+
+                </div>
+
+
+                <div class="panel-icon">
+                    🎯
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skills-container">
+
+
+                {% set missing_skills =
+                    result.missing_skills
+                    |default(result.missing
+                    |default([]))
+                %}
+
+
+                {% if missing_skills %}
+
+                    {% for skill in missing_skills %}
+
+                        <span class="missing-skill">
+                            + {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-text">
+                        Great! No major missing skills detected.
+                    </p>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         SECTION ANALYSIS
+    ================================================== -->
+
+    <section class="dashboard-panel sections-panel">
+
+
+        <div class="panel-header">
+
+
+            <div>
+
+                <span class="panel-label">
+                    RESUME STRUCTURE
+                </span>
+
+                <h2>
+                    Section Analysis
+                </h2>
+
+            </div>
+
+
+            <div class="panel-icon">
+                📋
+            </div>
+
+
+        </div>
+
+
+
+        <div class="section-analysis-grid">
+
+
+            <!-- SUMMARY -->
+
+            <div class="section-status">
+
+
+                <div class="status-icon">
+
+                    {% if result.summary_present|default(result.has_summary|default(true)) %}
+                        ✓
+                    {% else %}
+                        !
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Professional Summary
+                    </strong>
+
+                    <p>
+
+                        {% if result.summary_present|default(result.has_summary|default(true)) %}
+
+                            Summary section detected in your resume.
+
+                        {% else %}
+
+                            Add a professional summary to introduce yourself.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- EDUCATION -->
+
+            <div class="section-status">
+
+
+                <div class="status-icon">
+
+                    {% if result.education_present|default(result.has_education|default(true)) %}
+                        ✓
+                    {% else %}
+                        !
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Education
+                    </strong>
+
+                    <p>
+
+                        {% if result.education_present|default(result.has_education|default(true)) %}
+
+                            Education details were detected.
+
+                        {% else %}
+
+                            Add your educational qualifications.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- EXPERIENCE -->
+
+            <div class="section-status">
+
+
+                <div class="status-icon">
+
+                    {% if result.experience_present|default(result.has_experience|default(false)) %}
+                        ✓
+                    {% else %}
+                        !
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Experience
+                    </strong>
+
+                    <p>
+
+                        {% if result.experience_present|default(result.has_experience|default(false)) %}
+
+                            Work experience was detected.
+
+                        {% else %}
+
+                            Add internships, work experience or relevant training.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PROJECTS -->
+
+            <div class="section-status">
+
+
+                <div class="status-icon">
+
+                    {% if result.projects_present|default(result.has_projects|default(true)) %}
+                        ✓
+                    {% else %}
+                        !
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Projects
+                    </strong>
+
+                    <p>
+
+                        {% if result.projects_present|default(result.has_projects|default(true)) %}
+
+                            Project information was detected.
+
+                        {% else %}
+
+                            Add relevant academic or personal projects.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SKILLS -->
+
+            <div class="section-status">
+
+
+                <div class="status-icon">
+
+                    {% if result.skills_present|default(result.has_skills|default(true)) %}
+                        ✓
+                    {% else %}
+                        !
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Skills
+                    </strong>
+
+                    <p>
+
+                        {% if result.skills_present|default(result.has_skills|default(true)) %}
+
+                            Technical skills were detected.
+
+                        {% else %}
+
+                            Add relevant technical skills.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CERTIFICATIONS -->
+
+            <div class="section-status">
+
+
+                <div class="status-icon">
+
+                    {% if result.certifications_present|default(result.has_certifications|default(false)) %}
+                        ✓
+                    {% else %}
+                        !
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Certifications
+                    </strong>
+
+                    <p>
+
+                        {% if result.certifications_present|default(result.has_certifications|default(false)) %}
+
+                            Certifications were detected.
+
+                        {% else %}
+
+                            Consider adding relevant certifications.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         AI FEEDBACK
+    ================================================== -->
+
+    <section class="dashboard-panel feedback-panel">
+
+
+        <div class="panel-header">
+
+
+            <div>
+
+                <span class="panel-label">
+                    AI RECOMMENDATIONS
+                </span>
+
+                <h2>
+                    Resume Improvement Feedback
+                </h2>
+
+            </div>
+
+
+            <div class="panel-icon">
+                💡
+            </div>
+
+
+        </div>
+
+
+
+        {% set feedback =
+            result.feedback
+            |default(result.suggestions
+            |default([]))
+        %}
+
+
+        {% if feedback %}
+
+
+            <div class="feedback-list">
+
+
+                {% for item in feedback %}
+
+                    <div class="feedback-item">
+
+
+                        <div class="feedback-number">
+                            {{ loop.index }}
+                        </div>
+
+
+                        <div>
+
+                            {% if item is mapping %}
+
+                                <strong>
+                                    {{ item.title
+                                       |default("Recommendation") }}
+                                </strong>
+
+                                <p>
+                                    {{ item.message
+                                       |default(item.description
+                                       |default(item.text
+                                       |default(""))) }}
+                                </p>
+
+                            {% else %}
+
+                                <strong>
+                                    Recommendation {{ loop.index }}
+                                </strong>
+
+                                <p>
+                                    {{ item }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+
+                    </div>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="no-feedback">
+
+
+                <span>
+                    🎉
+                </span>
+
+
+                <p>
+                    Your resume looks good! No major
+                    improvements were identified.
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         ACTIONS
+    ================================================== -->
+
+    <div class="result-actions">
+
+
+        <a href="{{ url_for('upload_resume') }}"
+           class="primary-btn">
+
+            📄 Analyze Another Resume
+
+        </a>
+
+
+        <a href="{{ url_for('dashboard') }}"
+           class="secondary-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+</body>
+
+</html>

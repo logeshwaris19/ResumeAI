@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History | ResumeAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+
+        <span class="logo-icon">
+            AI
+        </span>
+
+        <span>
+            Resume<span class="logo-highlight">AI</span>
+        </span>
+
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="sidebar-link">
+
+            <span>▦</span>
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('upload') }}"
+           class="sidebar-link">
+
+            <span>↑</span>
+            Analyze Resume
+
+        </a>
+
+
+        <a href="{{ url_for('history') }}"
+           class="sidebar-link active">
+
+            <span>◷</span>
+            Analysis History
+
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="{{ url_for('index') }}"
+           class="sidebar-link">
+
+            <span>⌂</span>
+            Home
+
+        </a>
+
+
+        <a href="{{ url_for('logout') }}"
+           class="sidebar-link logout-link">
+
+            <span>↪</span>
+            Logout
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="dashboard-main history-main">
+
+
+    <!-- HEADER -->
+
+    <header class="history-header">
+
+        <div>
+
+            <p class="dashboard-label">
+                RESUME ANALYSIS
+            </p>
+
+            <h1>
+                Analysis History
+            </h1>
+
+            <p>
+                View your previous resume analysis results.
+            </p>
+
+        </div>
+
+
+        <a href="{{ url_for('upload') }}"
+           class="primary-btn">
+
+            + New Analysis
+
+        </a>
+
+    </header>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- =====================================
+         HISTORY CARD
+    ====================================== -->
+
+    <section class="history-card">
+
+
+        <div class="history-card-header">
+
+            <div>
+
+                <span class="panel-label">
+                    YOUR RESUMES
+                </span>
+
+                <h2>
+                    Previous Analyses
+                </h2>
+
+            </div>
+
+
+            <div class="history-count">
+
+                {{ histories|length }}
+
+                <span>
+                    analyses
+                </span>
+
+            </div>
+
+        </div>
+
+
+        {% if histories %}
+
+
+            <!-- DESKTOP TABLE -->
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Resume
+                            </th>
+
+                            <th>
+                                Score
+                            </th>
+
+                            <th>
+                                Career Match
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in histories %}
+
+                        <tr>
+
+
+                            <!-- Resume -->
+
+                            <td>
+
+                                <div class="history-resume">
+
+                                    <div class="history-file-icon">
+                                        📄
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            {{ item.filename }}
+                                        </strong>
+
+                                        <span>
+                                            Resume Analysis
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Score -->
+
+                            <td>
+
+                                {% if item.score >= 80 %}
+
+                                    <span class="score-pill excellent">
+                                        {{ item.score }}/100
+                                    </span>
+
+                                {% elif item.score >= 60 %}
+
+                                    <span class="score-pill good">
+                                        {{ item.score }}/100
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="score-pill needs-improvement">
+                                        {{ item.score }}/100
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Career -->
+
+                            <td>
+
+                                <span class="career-pill">
+
+                                    {{ item.career_role or
+                                       "Not Available" }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Date -->
+
+                            <td>
+
+                                <span class="history-date">
+
+                                    {{ item.created_at }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Action -->
+
+                            <td>
+
+                                {% if item.id %}
+
+                                    <a
+                                        href="{{ url_for(
+                                            'result',
+                                            analysis_id=item.id
+                                        ) }}"
+                                        class="view-btn"
+                                    >
+
+                                        View Result
+                                        →
+
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="view-btn disabled">
+                                        View
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- MOBILE CARDS -->
+
+            <div class="history-mobile">
+
+                {% for item in histories %}
+
+                    <div class="history-mobile-card">
+
+
+                        <div class="mobile-history-top">
+
+                            <div class="history-resume">
+
+                                <div class="history-file-icon">
+                                    📄
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ item.filename }}
+                                    </strong>
+
+                                    <span>
+                                        {{ item.created_at }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            {% if item.score >= 80 %}
+
+                                <span class="score-pill excellent">
+                                    {{ item.score }}/100
+                                </span>
+
+                            {% elif item.score >= 60 %}
+
+                                <span class="score-pill good">
+                                    {{ item.score }}/100
+                                </span>
+
+                            {% else %}
+
+                                <span class="score-pill needs-improvement">
+                                    {{ item.score }}/100
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="mobile-career">
+
+                            <span>
+                                Career Match
+                            </span>
+
+                            <strong>
+                                {{ item.career_role or
+                                   "Not Available" }}
+                            </strong>
+
+                        </div>
+
+
+                        {% if item.id %}
+
+                            <a
+                                href="{{ url_for(
+                                    'result',
+                                    analysis_id=item.id
+                                ) }}"
+                                class="view-btn mobile-view"
+                            >
+
+                                View Full Result →
+
+                            </a>
+
+                        {% endif %}
+
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="history-empty">
+
+                <div class="empty-icon">
+                    📄
+                </div>
+
+                <h2>
+                    No Analysis Yet
+                </h2>
+
+                <p>
+                    You haven't analyzed any resumes yet.
+                    Upload your first resume and get
+                    AI-powered feedback.
+                </p>
+
+
+                <a href="{{ url_for('upload') }}"
+                   class="primary-btn">
+
+                    Analyze My Resume
+                    →
+
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+</body>
+
+</html>

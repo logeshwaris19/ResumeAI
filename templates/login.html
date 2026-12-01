@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ResumeAI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: "Inter", sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8faff 0%,
+                    #eef2ff 50%,
+                    #faf7ff 100%
+                );
+
+            color: #172033;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+        }
+
+
+        /* =====================================================
+           LOGIN WRAPPER
+        ===================================================== */
+
+        .login-wrapper {
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            min-height: 620px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 0.9fr;
+
+            background: #ffffff;
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            border: 1px solid #e7e9f3;
+
+            box-shadow:
+                0 30px 80px
+                rgba(79, 70, 229, 0.12);
+
+        }
+
+
+        /* =====================================================
+           LEFT INFORMATION AREA
+        ===================================================== */
+
+        .login-info {
+
+            position: relative;
+
+            padding: 55px;
+
+            overflow: hidden;
+
+            background: #f8f9ff;
+
+            border-right:
+                1px solid #edf0f7;
+
+        }
+
+
+        /* =====================================================
+           DECORATIVE CIRCLES
+        ===================================================== */
+
+        .circle-one {
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            background: #e0e7ff;
+
+            opacity: 0.55;
+
+            top: -160px;
+
+            right: -100px;
+
+        }
+
+
+        .circle-two {
+
+            position: absolute;
+
+            width: 230px;
+
+            height: 230px;
+
+            border-radius: 50%;
+
+            background: #ede9fe;
+
+            opacity: 0.7;
+
+            bottom: -120px;
+
+            left: -100px;
+
+        }
+
+
+        /* =====================================================
+           BRAND
+        ===================================================== */
+
+        .brand {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: #172033;
+
+        }
+
+
+        .brand-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 8px 18px
+                rgba(99, 102, 241, 0.20);
+
+        }
+
+
+        .brand span {
+
+            color: #6366f1;
+
+        }
+
+
+        /* =====================================================
+           INFORMATION CONTENT
+        ===================================================== */
+
+        .info-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin-top: 105px;
+
+            max-width: 430px;
+
+        }
+
+
+        .small-label {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+
+            background: #ffffff;
+
+            border: 1px solid #e4e7f5;
+
+            color: #6366f1;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .online-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+        }
+
+
+        .info-content h1 {
+
+            font-size: 40px;
+
+            line-height: 1.12;
+
+            letter-spacing: -1.7px;
+
+            color: #172033;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .info-content h1 span {
+
+            color: #6366f1;
+
+        }
+
+
+        .info-content > p {
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            color: #64748b;
+
+        }
+
+
+        /* =====================================================
+           AI FEATURES
+        ===================================================== */
+
+        .feature-list {
+
+            margin-top: 35px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 13px;
+
+        }
+
+
+        .feature {
+
+            padding: 14px;
+
+            border-radius: 14px;
+
+            background: #ffffff;
+
+            border: 1px solid #e9ebf4;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #475569;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .feature:hover {
+
+            transform: translateY(-2px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 8px 20px
+                rgba(99, 102, 241, 0.08);
+
+        }
+
+
+        .feature-icon {
+
+            width: 31px;
+
+            height: 31px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #eef2ff;
+
+            color: #6366f1;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           LOGIN FORM AREA
+        ===================================================== */
+
+        .login-form-area {
+
+            padding: 55px 65px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            background: #ffffff;
+
+        }
+
+
+        .form-top {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .welcome-label {
+
+            color: #6366f1;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .form-top h2 {
+
+            font-size: 30px;
+
+            line-height: 1.2;
+
+            letter-spacing: -1px;
+
+            color: #172033;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .form-top p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           FLASH MESSAGE
+        ===================================================== */
+
+        .alert {
+
+            padding: 11px 13px;
+
+            border-radius: 10px;
+
+            margin-bottom: 18px;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            background: #fef2f2;
+
+            color: #dc2626;
+
+            border: 1px solid #fecaca;
+
+        }
+
+
+        /* =====================================================
+           FORM GROUP
+        ===================================================== */
+
+        .form-group {
+
+            margin-bottom: 19px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #334155;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+            width: 100%;
+
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            z-index: 2;
+
+        }
+
+
+        .input {
+
+            width: 100%;
+
+            height: 51px;
+
+            border-radius: 12px;
+
+            border: 1px solid #e2e8f0;
+
+            background: #f8fafc;
+
+            padding: 0 15px 0 43px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            color: #172033;
+
+            transition: 0.25s;
+
+        }
+
+
+        .input:focus {
+
+            background: #ffffff;
+
+            border-color: #6366f1;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(99, 102, 241, 0.08);
+
+        }
+
+
+        .input::placeholder {
+
+            color: #a1a9b8;
+
+        }
+
+
+        /* =====================================================
+           OPTIONS
+        ===================================================== */
+
+        .form-options {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin: 2px 0 22px;
+
+            font-size: 11px;
+
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #64748b;
+
+            cursor: pointer;
+
+        }
+
+
+        .remember input {
+
+            accent-color: #6366f1;
+
+            cursor: pointer;
+
+        }
+
+
+        .forgot {
+
+            color: #6366f1;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+        }
+
+
+        .forgot:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =====================================================
+           LOGIN BUTTON
+        ===================================================== */
+
+        .login-btn {
+
+            width: 100%;
+
+            height: 52px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #7c3aed
+                );
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 25px
+                rgba(99, 102, 241, 0.22);
+
+            transition: 0.25s;
+
+        }
+
+
+        .login-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 17px 32px
+                rgba(99, 102, 241, 0.30);
+
+        }
+
+
+        .login-btn:active {
+
+            transform: translateY(0);
+
+        }
+
+
+        /* =====================================================
+           CREATE ACCOUNT
+        ===================================================== */
+
+        .create-account {
+
+            text-align: center;
+
+            margin-top: 24px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+        }
+
+
+        .create-account a {
+
+            color: #6366f1;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+        }
+
+
+        .create-account a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =====================================================
+           SECURITY
+        ===================================================== */
+
+        .security {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            margin-top: 25px;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            body {
+
+                padding: 15px;
+
+            }
+
+
+            .login-wrapper {
+
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+
+                min-height: auto;
+
+            }
+
+
+            .login-info {
+
+                min-height: 350px;
+
+                padding: 35px;
+
+                border-right: none;
+
+                border-bottom:
+                    1px solid #edf0f7;
+
+            }
+
+
+            .info-content {
+
+                margin-top: 55px;
+
+            }
+
+
+            .info-content h1 {
+
+                font-size: 30px;
+
+            }
+
+
+            .feature-list {
+
+                display: none;
+
+            }
+
+
+            .login-form-area {
+
+                padding: 40px 30px;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
+        @media (max-width: 480px) {
+
+            body {
+
+                padding: 10px;
+
+            }
+
+
+            .login-info {
+
+                padding: 28px 22px;
+
+                min-height: 320px;
+
+            }
+
+
+            .brand {
+
+                font-size: 19px;
+
+            }
+
+
+            .brand-icon {
+
+                width: 35px;
+
+                height: 35px;
+
+            }
+
+
+            .info-content {
+
+                margin-top: 40px;
+
+            }
+
+
+            .info-content h1 {
+
+                font-size: 27px;
+
+            }
+
+
+            .info-content > p {
+
+                font-size: 13px;
+
+            }
+
+
+            .login-form-area {
+
+                padding: 35px 22px;
+
+            }
+
+
+            .form-top h2 {
+
+                font-size: 26px;
+
+            }
+
+
+            .form-options {
+
+                font-size: 10px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         MAIN LOGIN WRAPPER
+    ===================================================== -->
+
+    <div class="login-wrapper">
+
+
+        <!-- =================================================
+             LEFT AI INFORMATION
+        ================================================== -->
+
+        <section class="login-info">
+
+
+            <!-- Decorative circles -->
+
+            <div class="circle-one"></div>
+
+            <div class="circle-two"></div>
+
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    AI
+                </div>
+
+                Resume<span>AI</span>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="info-content">
+
+
+                <div class="small-label">
+
+                    <span class="online-dot"></span>
+
+                    AI RESUME ASSISTANT
+
+                </div>
+
+
+                <h1>
+
+                    Your resume.
+                    <br>
+
+                    <span>Smarter with AI.</span>
+
+                </h1>
+
+
+                <p>
+
+                    Sign in to analyze your resume,
+                    discover your career match and get
+                    personalized recommendations to
+                    improve your job opportunities.
+
+                </p>
+
+
+                <!-- FEATURES -->
+
+                <div class="feature-list">
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ✦
+                        </div>
+
+                        AI Analysis
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ✓
+                        </div>
+
+                        ATS Score
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ◈
+                        </div>
+
+                        Career Match
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ↗
+                        </div>
+
+                        Smart Feedback
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             LOGIN FORM
+        ================================================== -->
+
+        <section class="login-form-area">
+
+
+            <div class="form-top">
+
+                <div class="welcome-label">
+
+                    WELCOME BACK
+
+                </div>
+
+
+                <h2>
+
+                    Sign in to ResumeAI
+
+                </h2>
+
+
+                <p>
+
+                    Continue your AI-powered resume journey.
+
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 FLASH MESSAGES
+            ================================================== -->
+
+            {% with messages =
+                get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="alert">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================== -->
+
+            <form method="POST"
+                  action="{{ url_for('login') }}">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="input"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div class="form-options">
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <a href="#"
+                       class="forgot">
+
+                        Forgot password?
+
+                    </a>
+
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    ✦ Sign In with AI
+
+                </button>
+
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="create-account">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div class="security">
+
+                🔐 Secure AI Resume Platform
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+</body>
+
+</html>

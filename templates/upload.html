@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analyze Resume | ResumeAI</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <!-- LOGO -->
+    <div class="sidebar-logo">
+
+        <span class="logo-icon">
+            AI
+        </span>
+
+        <span>
+            Resume<span class="logo-highlight">AI</span>
+        </span>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+
+        <!-- Dashboard -->
+        <a href="{{ url_for('dashboard') }}"
+           class="sidebar-link">
+
+            <span>▦</span>
+
+            Dashboard
+
+        </a>
+
+
+        <!-- Analyze Resume -->
+        <a href="{{ url_for('upload') }}"
+           class="sidebar-link active">
+
+            <span>↑</span>
+
+            Analyze Resume
+
+        </a>
+
+
+        <!-- History -->
+        <a href="{{ url_for('history') }}"
+           class="sidebar-link">
+
+            <span>◷</span>
+
+            Analysis History
+
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+    <div class="sidebar-bottom">
+
+        <!-- Home -->
+        <a href="{{ url_for('index') }}"
+           class="sidebar-link">
+
+            <span>⌂</span>
+
+            Home
+
+        </a>
+
+
+        <!-- Logout -->
+        <a href="{{ url_for('logout') }}"
+           class="sidebar-link logout-link">
+
+            <span>↪</span>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="dashboard-main upload-main">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="upload-header">
+
+        <div>
+
+            <p class="dashboard-label">
+                AI RESUME ANALYZER
+            </p>
+
+
+            <h1>
+                Analyze Your Resume
+            </h1>
+
+
+            <p class="dashboard-subtitle">
+                Upload your resume and get detailed
+                AI-powered feedback.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         FLASH MESSAGES
+    ================================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- =================================================
+         UPLOAD CARD
+    ================================================== -->
+
+    <section class="upload-card">
+
+
+        <!-- Upload Icon -->
+
+        <div class="upload-icon">
+            📄
+        </div>
+
+
+        <!-- Title -->
+
+        <h2>
+            Upload Your Resume
+        </h2>
+
+
+        <!-- Description -->
+
+        <p class="upload-description">
+
+            Upload your latest resume in
+
+            <strong>PDF</strong>
+
+            or
+
+            <strong>DOCX</strong>
+
+            format.
+
+        </p>
+
+
+
+        <!-- =================================================
+             UPLOAD FORM
+        ================================================== -->
+
+        <form
+            method="POST"
+            action="{{ url_for('upload') }}"
+            enctype="multipart/form-data"
+            id="resumeUploadForm"
+        >
+
+
+            <!-- =================================================
+                 DROP ZONE
+            ================================================== -->
+
+            <label
+                for="resume"
+                class="drop-zone"
+                id="dropZone"
+            >
+
+                <!-- Upload Arrow -->
+
+                <div class="drop-icon">
+                    ↑
+                </div>
+
+
+                <!-- Drop Title -->
+
+                <h3>
+                    Drag & Drop your resume here
+                </h3>
+
+
+                <!-- Drop Description -->
+
+                <p>
+                    or click to browse from your computer
+                </p>
+
+
+                <!-- Browse Button -->
+
+                <span class="browse-btn">
+                    Choose Resume
+                </span>
+
+
+                <!-- File Input -->
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,.docx"
+                    hidden
+                    required
+                >
+
+            </label>
+
+
+
+            <!-- =================================================
+                 SELECTED FILE
+            ================================================== -->
+
+            <div
+                class="selected-file"
+                id="selectedFile"
+                style="display: none;"
+            >
+
+                <!-- File Icon -->
+
+                <div class="selected-file-icon">
+                    📄
+                </div>
+
+
+                <!-- File Information -->
+
+                <div class="selected-file-info">
+
+                    <strong id="fileName">
+                        Resume.pdf
+                    </strong>
+
+                    <span id="fileSize">
+                        0 KB
+                    </span>
+
+                </div>
+
+
+                <!-- Remove File -->
+
+                <button
+                    type="button"
+                    id="removeFile"
+                    class="remove-file"
+                    aria-label="Remove selected file"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ANALYZE BUTTON
+            ================================================== -->
+
+            <button
+                type="submit"
+                class="analyze-btn"
+                id="analyzeBtn"
+                disabled
+            >
+
+                <span>
+                    🤖
+                </span>
+
+                Analyze Resume
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- File Limit -->
+
+        <p class="upload-limit">
+
+            Maximum file size: 5 MB
+
+            <span>•</span>
+
+            Supported formats: PDF, DOCX
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         WHAT WE ANALYZE
+    ================================================== -->
+
+    <section class="upload-features">
+
+
+        <!-- Resume Score -->
+
+        <div class="upload-feature">
+
+            <div class="upload-feature-icon">
+                📊
+            </div>
+
+            <div>
+
+                <h3>
+                    Resume Score
+                </h3>
+
+                <p>
+                    Get a score from 0–100 based on
+                    your resume quality.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Skills Detection -->
+
+        <div class="upload-feature">
+
+            <div class="upload-feature-icon">
+                💻
+            </div>
+
+            <div>
+
+                <h3>
+                    Skills Detection
+                </h3>
+
+                <p>
+                    Identify technical skills found
+                    in your resume.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Career Match -->
+
+        <div class="upload-feature">
+
+            <div class="upload-feature-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <h3>
+                    Career Match
+                </h3>
+
+                <p>
+                    Find suitable job roles based
+                    on your skills.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Smart Feedback -->
+
+        <div class="upload-feature">
+
+            <div class="upload-feature-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h3>
+                    Smart Feedback
+                </h3>
+
+                <p>
+                    Receive actionable suggestions
+                    to improve your resume.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     MAIN JAVASCRIPT
+===================================================== -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+
+<!-- =====================================================
+     RESUME UPLOAD JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+    const resumeInput =
+        document.getElementById("resume");
+
+    const dropZone =
+        document.getElementById("dropZone");
+
+    const selectedFile =
+        document.getElementById("selectedFile");
+
+    const fileName =
+        document.getElementById("fileName");
+
+    const fileSize =
+        document.getElementById("fileSize");
+
+    const analyzeBtn =
+        document.getElementById("analyzeBtn");
+
+    const removeFile =
+        document.getElementById("removeFile");
+
+    const uploadForm =
+        document.getElementById("resumeUploadForm");
+
+
+
+    /* =====================================================
+       FILE INPUT CHANGE
+    ===================================================== */
+
+    resumeInput.addEventListener(
+        "change",
+        function () {
+
+            if (
+                this.files &&
+                this.files.length > 0
+            ) {
+
+                displayFile(
+                    this.files[0]
+                );
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       DISPLAY SELECTED FILE
+    ===================================================== */
+
+    function displayFile(file) {
+
+
+        /* File extension */
+
+        const fileExtension =
+            file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
+
+
+
+        /* =================================================
+           FORMAT VALIDATION
+        ================================================= */
+
+        if (
+            fileExtension !== "pdf" &&
+            fileExtension !== "docx"
+        ) {
+
+            alert(
+                "Only PDF and DOCX files are allowed."
+            );
+
+            resumeInput.value = "";
+
+            selectedFile.style.display =
+                "none";
+
+            analyzeBtn.disabled =
+                true;
+
+            return;
+
+        }
+
+
+
+        /* =================================================
+           FILE SIZE VALIDATION
+        ================================================= */
+
+        const maxFileSize =
+            5 * 1024 * 1024;
+
+
+        if (file.size > maxFileSize) {
+
+            alert(
+                "File size must be less than 5 MB."
+            );
+
+            resumeInput.value = "";
+
+            selectedFile.style.display =
+                "none";
+
+            analyzeBtn.disabled =
+                true;
+
+            return;
+
+        }
+
+
+
+        /* =================================================
+           SHOW FILE NAME
+        ================================================= */
+
+        fileName.textContent =
+            file.name;
+
+
+
+        /* =================================================
+           SHOW FILE SIZE
+        ================================================= */
+
+        fileSize.textContent =
+            formatFileSize(file.size);
+
+
+
+        /* =================================================
+           SHOW SELECTED FILE
+        ================================================= */
+
+        selectedFile.style.display =
+            "flex";
+
+
+
+        /* =================================================
+           ENABLE ANALYZE BUTTON
+        ================================================= */
+
+        analyzeBtn.disabled =
+            false;
+
+    }
+
+
+
+    /* =====================================================
+       FORMAT FILE SIZE
+    ===================================================== */
+
+    function formatFileSize(bytes) {
+
+
+        if (bytes < 1024) {
+
+            return bytes + " B";
+
+        }
+
+
+        if (bytes < 1024 * 1024) {
+
+            return (
+                (bytes / 1024).toFixed(1)
+                + " KB"
+            );
+
+        }
+
+
+        return (
+            (bytes / (1024 * 1024)).toFixed(1)
+            + " MB"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       REMOVE FILE
+    ===================================================== */
+
+    removeFile.addEventListener(
+        "click",
+        function () {
+
+
+            /* Clear input */
+
+            resumeInput.value =
+                "";
+
+
+
+            /* Hide selected file */
+
+            selectedFile.style.display =
+                "none";
+
+
+
+            /* Disable button */
+
+            analyzeBtn.disabled =
+                true;
+
+
+
+            /* Reset button */
+
+            analyzeBtn.innerHTML = `
+                <span>🤖</span>
+                Analyze Resume
+                <span>→</span>
+            `;
+
+        }
+    );
+
+
+
+    /* =====================================================
+       DRAG OVER
+    ===================================================== */
+
+    dropZone.addEventListener(
+        "dragover",
+        function (event) {
+
+            event.preventDefault();
+
+            dropZone.classList.add(
+                "drag-active"
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       DRAG LEAVE
+    ===================================================== */
+
+    dropZone.addEventListener(
+        "dragleave",
+        function () {
+
+            dropZone.classList.remove(
+                "drag-active"
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       DROP FILE
+    ===================================================== */
+
+    dropZone.addEventListener(
+        "drop",
+        function (event) {
+
+            event.preventDefault();
+
+
+            dropZone.classList.remove(
+                "drag-active"
+            );
+
+
+            if (
+                event.dataTransfer.files &&
+                event.dataTransfer.files.length > 0
+            ) {
+
+                const file =
+                    event.dataTransfer.files[0];
+
+
+                try {
+
+                    const dataTransfer =
+                        new DataTransfer();
+
+                    dataTransfer.items.add(
+                        file
+                    );
+
+                    resumeInput.files =
+                        dataTransfer.files;
+
+                }
+
+                catch (error) {
+
+                    console.log(
+                        "Could not assign dropped file.",
+                        error
+                    );
+
+                }
+
+
+                displayFile(file);
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       PREVENT DEFAULT DOCUMENT DROP
+    ===================================================== */
+
+    document.addEventListener(
+        "dragover",
+        function (event) {
+
+            event.preventDefault();
+
+        }
+    );
+
+
+    document.addEventListener(
+        "drop",
+        function (event) {
+
+            event.preventDefault();
+
+        }
+    );
+
+
+
+    /* =====================================================
+       FORM SUBMIT
+    ===================================================== */
+
+    uploadForm.addEventListener(
+        "submit",
+        function (event) {
+
+
+            /* Check file */
+
+            if (
+                !resumeInput.files ||
+                resumeInput.files.length === 0
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select a resume before analyzing."
+                );
+
+                return;
+
+            }
+
+
+
+            /* Check file size again */
+
+            const file =
+                resumeInput.files[0];
+
+            const maxFileSize =
+                5 * 1024 * 1024;
+
+
+            if (file.size > maxFileSize) {
+
+                event.preventDefault();
+
+                alert(
+                    "File size must be less than 5 MB."
+                );
+
+                return;
+
+            }
+
+
+
+            /* Check extension */
+
+            const extension =
+                file.name
+                    .split(".")
+                    .pop()
+                    .toLowerCase();
+
+
+            if (
+                extension !== "pdf" &&
+                extension !== "docx"
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "Only PDF and DOCX files are allowed."
+                );
+
+                return;
+
+            }
+
+
+
+            /* =============================================
+               IMPORTANT
+               DO NOT USE event.preventDefault()
+               HERE.
+
+               Flask must receive the POST request.
+            ============================================= */
+
+
+            analyzeBtn.disabled =
+                true;
+
+
+            analyzeBtn.innerHTML = `
+                <span class="loading-spinner"></span>
+                Analyzing Resume...
+            `;
+
+
+            analyzeBtn.style.cursor =
+                "not-allowed";
+
+
+            analyzeBtn.style.opacity =
+                "0.75";
+
+        }
+
+    );
+
+});
+
+</script>
+
+
+</body>
+
+</html>

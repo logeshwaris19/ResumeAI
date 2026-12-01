@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ResumeAI</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <!-- Logo -->
+
+    <div class="sidebar-logo">
+
+        <span class="logo-icon">
+            AI
+        </span>
+
+        <span>
+            Resume<span class="logo-highlight">AI</span>
+        </span>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <nav class="sidebar-nav">
+
+        <!-- Dashboard -->
+
+        <a href="{{ url_for('dashboard') }}"
+           class="sidebar-link active">
+
+            <span>▦</span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <!-- Analyze Resume -->
+
+        <a href="{{ url_for('upload') }}"
+           class="sidebar-link">
+
+            <span>↑</span>
+
+            <span>
+                Analyze Resume
+            </span>
+
+        </a>
+
+
+        <!-- History -->
+
+        <a href="{{ url_for('history') }}"
+           class="sidebar-link">
+
+            <span>◷</span>
+
+            <span>
+                Analysis History
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- Bottom Navigation -->
+
+    <div class="sidebar-bottom">
+
+        <!-- Home -->
+
+        <a href="{{ url_for('index') }}"
+           class="sidebar-link">
+
+            <span>⌂</span>
+
+            <span>
+                Home
+            </span>
+
+        </a>
+
+
+        <!-- Logout -->
+
+        <a href="{{ url_for('logout') }}"
+           class="sidebar-link logout-link">
+
+            <span>↪</span>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="dashboard-main">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <p class="dashboard-label">
+                AI RESUME ANALYZER
+            </p>
+
+
+            <h1>
+
+                Welcome back,
+                {{ session.get("user_name", "User") }}
+
+                👋
+
+            </h1>
+
+
+            <p class="dashboard-subtitle">
+
+                Track your resume performance and
+                improve your career profile.
+
+            </p>
+
+        </div>
+
+
+        <!-- Analyze Button -->
+
+        <a href="{{ url_for('upload') }}"
+           class="primary-btn">
+
+            + Analyze Resume
+
+        </a>
+
+    </header>
+
+
+
+    <!-- =================================================
+         FLASH MESSAGES
+    ================================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- =================================================
+         STATISTICS CARDS
+    ================================================== -->
+
+    <section class="dashboard-stats">
+
+
+        <!-- =============================================
+             TOTAL ANALYSES
+        ============================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon blue">
+
+                📄
+
+            </div>
+
+
+            <div>
+
+                <span class="card-label">
+
+                    Total Analyses
+
+                </span>
+
+
+                <h2>
+
+                    {{ statistics.total_resumes or 0 }}
+
+                </h2>
+
+
+                <p>
+
+                    Resumes analyzed
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================================
+             AVERAGE SCORE
+        ============================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon green">
+
+                📈
+
+            </div>
+
+
+            <div>
+
+                <span class="card-label">
+
+                    Average Score
+
+                </span>
+
+
+                <h2>
+
+                    {{ "%.0f"|format(
+                        statistics.average_score or 0
+                    ) }}
+
+                    <small>
+                        /100
+                    </small>
+
+                </h2>
+
+
+                <p>
+
+                    Overall performance
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================================
+             HIGHEST SCORE
+        ============================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon purple">
+
+                🏆
+
+            </div>
+
+
+            <div>
+
+                <span class="card-label">
+
+                    Highest Score
+
+                </span>
+
+
+                <h2>
+
+                    {{ "%.0f"|format(
+                        statistics.best_score or 0
+                    ) }}
+
+                    <small>
+                        /100
+                    </small>
+
+                </h2>
+
+
+                <p>
+
+                    Best resume score
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================================
+             AI STATUS
+        ============================================== -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon orange">
+
+                🤖
+
+            </div>
+
+
+            <div>
+
+                <span class="card-label">
+
+                    AI Analysis
+
+                </span>
+
+
+                <h2>
+
+                    Active
+
+                </h2>
+
+
+                <p>
+
+                    System ready
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MAIN DASHBOARD GRID
+    ================================================== -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- =============================================
+             QUICK ANALYSIS PANEL
+        ============================================== -->
+
+        <div class="dashboard-panel quick-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="panel-label">
+
+                        GET STARTED
+
+                    </span>
+
+
+                    <h2>
+
+                        Analyze Your Resume
+
+                    </h2>
+
+                </div>
+
+
+                <span class="panel-icon">
+
+                    ✨
+
+                </span>
+
+            </div>
+
+
+
+            <p>
+
+                Upload your resume and get an AI-powered
+                analysis of your skills, ATS readiness,
+                missing sections, and career opportunities.
+
+            </p>
+
+
+
+            <!-- Features -->
+
+            <div class="quick-features">
+
+
+                <div>
+
+                    ✓ Resume Score
+
+                </div>
+
+
+                <div>
+
+                    ✓ Skill Detection
+
+                </div>
+
+
+                <div>
+
+                    ✓ ATS Analysis
+
+                </div>
+
+
+                <div>
+
+                    ✓ Career Prediction
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Upload Button -->
+
+            <a href="{{ url_for('upload') }}"
+               class="primary-btn">
+
+                Upload Resume
+
+                <span>
+
+                    →
+
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             AI CAREER TIPS
+        ============================================== -->
+
+        <div class="dashboard-panel tips-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="panel-label">
+
+                        AI CAREER TIP
+
+                    </span>
+
+
+                    <h2>
+
+                        Improve Your Resume
+
+                    </h2>
+
+                </div>
+
+
+                <span class="panel-icon">
+
+                    💡
+
+                </span>
+
+            </div>
+
+
+
+            <!-- Tip 1 -->
+
+            <div class="tip-box">
+
+                <strong>
+
+                    Highlight measurable achievements
+
+                </strong>
+
+
+                <p>
+
+                    Instead of only listing responsibilities,
+                    describe what you achieved using numbers,
+                    percentages, or measurable results.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Tip 2 -->
+
+            <div class="tip-box">
+
+                <strong>
+
+                    Keep your skills relevant
+
+                </strong>
+
+
+                <p>
+
+                    Match your technical skills with the
+                    requirements of the job you are applying for.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RESUME QUALITY CHECKLIST
+    ================================================== -->
+
+    <section class="dashboard-panel checklist-panel">
+
+
+        <!-- Header -->
+
+        <div class="panel-header">
+
+            <div>
+
+                <span class="panel-label">
+
+                    RESUME QUALITY
+
+                </span>
+
+
+                <h2>
+
+                    What Our AI Checks
+
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Checklist -->
+
+        <div class="checklist-grid">
+
+
+            <!-- Technical Skills -->
+
+            <div class="check-item">
+
+                <span class="check-icon">
+
+                    ✓
+
+                </span>
+
+
+                <div>
+
+                    <strong>
+
+                        Technical Skills
+
+                    </strong>
+
+
+                    <p>
+
+                        Detect relevant programming
+                        and technology skills.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Resume Sections -->
+
+            <div class="check-item">
+
+                <span class="check-icon">
+
+                    ✓
+
+                </span>
+
+
+                <div>
+
+                    <strong>
+
+                        Resume Sections
+
+                    </strong>
+
+
+                    <p>
+
+                        Check education, projects,
+                        experience and certifications.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Contact Details -->
+
+            <div class="check-item">
+
+                <span class="check-icon">
+
+                    ✓
+
+                </span>
+
+
+                <div>
+
+                    <strong>
+
+                        Contact Details
+
+                    </strong>
+
+
+                    <p>
+
+                        Verify email and phone
+                        information.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Career Match -->
+
+            <div class="check-item">
+
+                <span class="check-icon">
+
+                    ✓
+
+                </span>
+
+
+                <div>
+
+                    <strong>
+
+                        Career Match
+
+                    </strong>
+
+
+                    <p>
+
+                        Identify suitable job roles
+                        from your skills.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RECENT ANALYSIS
+    ================================================== -->
+
+    <section class="dashboard-panel recent-panel">
+
+
+        <div class="panel-header">
+
+            <div>
+
+                <span class="panel-label">
+
+                    RECENT ACTIVITY
+
+                </span>
+
+
+                <h2>
+
+                    Recent Resume Analysis
+
+                </h2>
+
+            </div>
+
+
+            <a href="{{ url_for('history') }}"
+               class="view-all-btn">
+
+                View All →
+
+            </a>
+
+        </div>
+
+
+
+        {% if recent_history %}
+
+
+            <div class="recent-list">
+
+
+                {% for item in recent_history %}
+
+
+                    <div class="recent-item">
+
+
+                        <!-- Resume Icon -->
+
+                        <div class="recent-icon">
+
+                            📄
+
+                        </div>
+
+
+
+                        <!-- Resume Details -->
+
+                        <div class="recent-info">
+
+                            <strong>
+
+                                {{ item.filename }}
+
+                            </strong>
+
+
+                            <span>
+
+                                {{ item.career_role }}
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Score -->
+
+                        <div class="recent-score">
+
+                            <strong>
+
+                                {{ item.score }}
+
+                            </strong>
+
+                            <span>
+
+                                /100
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- Date -->
+
+                        <div class="recent-date">
+
+                            {{ item.created_at }}
+
+                        </div>
+
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- No Analysis -->
+
+            <div class="empty-state">
+
+
+                <div class="empty-icon">
+
+                    📄
+
+                </div>
+
+
+                <h3>
+
+                    No Resume Analysis Yet
+
+                </h3>
+
+
+                <p>
+
+                    Upload your first resume to see
+                    your AI-powered analysis here.
+
+                </p>
+
+
+                <a href="{{ url_for('upload') }}"
+                   class="primary-btn">
+
+                    Analyze Your First Resume
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+
+</body>
+
+</html>
